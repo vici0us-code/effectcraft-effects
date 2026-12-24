@@ -1,0 +1,19 @@
+[package]
+name = "glitchify"
+description = "Glitchify: an EffectCraft effect plug-in (WebAssembly ABI 2) with block displacement and RGB split glitches"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+# Standalone: build with `cargo build --release --target wasm32-unknown-unknown` in this folder.
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+panic = "abort"
+strip = true
